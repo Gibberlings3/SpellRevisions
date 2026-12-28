@@ -6,7 +6,7 @@
 
 2. [Fix bg1 ee string](https://github.com/Gibberlings3/SpellRevisions/pull/162): [issue](https://github.com/Gibberlings3/SpellRevisions/issues/161) by Isewein.
 
-3. [Fix extra scroll copies](https://github.com/Gibberlings3/SpellRevisions/pull/163): [issue](https://github.com/Gibberlings3/SpellRevisions/issues/160) by Isewein.
+3. [Fix extra scroll copies](https://github.com/Gibberlings3/SpellRevisions/pull/163): [issue](https://github.com/Gibberlings3/SpellRevisions/issues/160) by Isewein. In the PR, some extra, unaccounted for scrolls are also fixed and a scroll for Know Alignment is added. A patch for compatibility with IR (that completely changes store inventories) may be needed.
 
 ## Version: 4.21.
 
