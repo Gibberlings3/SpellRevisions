@@ -1791,8 +1791,7 @@ COPY ~spell_rev\spwi1##\dvwi109c.bam~     ~override~
 //ADD_SPELL: Know Alignment
  ADD_SPELL ~spell_rev\spwi1##\spwi126.spl~ 2 1 ~WIZARD_KNOW_ALIGNMENT~  // Detect Alignment (moved from lvl 2)
   SAY NAME1 @453    SAY UNIDENTIFIED_DESC @2000                         //New desc ref because old version still around -- see below.
-// TODO: add scroll. Know Alignment was repurposed for Know Opponent as scrl92. Undo repurposing?
-
+// Note: Scroll for Know Alignment added in the Know Opponent block for backwards compatibility reasons.
 
 /*--------------------level 2----------------------*/
 
@@ -1834,6 +1833,35 @@ APPEND ~spell.ids~ ~2207 WIZARD_BATTERING_RAM~
 
 COPY ~spell_rev\spwi2##\spwi208.spl~     ~override~  // Know Opponent (replaces Know Alignment)
   SAY NAME1 @463    SAY UNIDENTIFIED_DESC @464
+// Note:
+// For backwards compatibility reasons: rename the know alignment scroll *before* overriding it,
+// then use this new copy for Know Alignment and place it in a few stores.
+ACTION_IF NOT (FILE_EXISTS_IN_GAME "scrl126.itm") THEN BEGIN
+  COPY_EXISTING "scrl92.itm" "override/scrl126.itm"
+    SAY NAME2 @453
+    SAY UNIDENTIFIED_DESC @2000
+  
+  ACTION_IF GAME_IS "bg1ee eet" THEN BEGIN
+    //Sorcerous Sundries.
+    COPY_EXISTING "sto0703.sto" "override"
+      //Place after Knock/Battering Ram.
+      ADD_STORE_ITEM "scrl126" AFTER "scrl91" #1 #1 #0 identified #2
+  END
+
+  ACTION_IF GAME_IS "bg2ee eet" THEN BEGIN
+    //Galoomp the Bookkeeper.
+    COPY_EXISTING "shop08.sto" "override"
+      //Place after Knock/Battering Ram.
+      ADD_STORE_ITEM "scrl126" AFTER "scrl91" #1 #1 #0 identified #2
+
+    //Lazarus Librarus.
+    COPY_EXISTING "25spell.sto" "override"
+      //Place after Knock/Battering Ram.
+      ADD_STORE_ITEM "scrl126" AFTER "scrl91" #1 #1 #0 identified #2
+  END
+END ELSE BEGIN
+  WARN "Item 'scrl126.itm' already exists. Know Alignment scroll will not be added."
+END
 COPY ~spell_rev\spwi2##\scrl92.itm~     ~override~
   SAY NAME2 @463    SAY IDENTIFIED_DESC   @464
 COPY ~spell_rev\spwi2##\dvknow2.eff~     ~override~
