@@ -4,7 +4,9 @@
 
 1. [Fix level scaling of slow effect in Unholy Word](https://github.com/Gibberlings3/SpellRevisions/pull/159): patch by marcbertaux-wq.
 
-2. [Fix bg1 ee string](https://github.com/Gibberlings3/SpellRevisions/pull/162): [issue](https://github.com/Gibberlings3/SpellRevisions/issues/161) by Isewein, patch by lambda-dom.
+2. [Fix bg1 ee string](https://github.com/Gibberlings3/SpellRevisions/pull/162): [issue](https://github.com/Gibberlings3/SpellRevisions/issues/161) by Isewein.
+
+3. [Fix extra scroll copies](https://github.com/Gibberlings3/SpellRevisions/pull/163): [issue](https://github.com/Gibberlings3/SpellRevisions/issues/160) by Isewein.
 
 ## Version: 4.21.
 
