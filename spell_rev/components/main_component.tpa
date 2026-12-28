@@ -37,11 +37,16 @@ COPY ~spell_rev\shared\dvimhere.mrk~      ~override~  // Used to detect if SR is
 COPY ~spell_rev\shared\dvsrv3.mrk~      ~override~  // Used to detect if SR V3 is installed
 COPY ~spell_rev\shared\dvsrv4here.mrk~      ~override~  // Used to detect if SR V4 is installed
 
-STRING_SET ~27982~ @5410 // replaces 'Protection from Illusions removed' with 'Illusionary protections removed'
+// Replace 'Protection from Illusions removed' with 'Illusionary protections removed'
+ACTION_IF GAME_IS "bgee" THEN BEGIN
+  STRING_SET 25152 @5410
+END ELSE BEGIN
+  //TODO: check iwd ee.
+  STRING_SET 27982 @5410 
+END
 // STRING_SET ~34560~ @6670 // replaces 'Battleground Effects Removed' with 'Petrification effects reverted'
 
 STRING_SET ~8275~ @105 // replaces 'Repulsing Undead' with 'Repulsion'
-
 STRING_SET ~12122~ @49 // replaces 'Resist Fire and Cold' with 'Resist Elements'
 STRING_SET ~17417~ @49 // replaces 'Resist Fire/Cold' with 'Resist Elements'
 
