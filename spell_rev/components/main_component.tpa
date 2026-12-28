@@ -1791,7 +1791,7 @@ COPY ~spell_rev\spwi1##\dvwi109c.bam~     ~override~
 //ADD_SPELL: Know Alignment
  ADD_SPELL ~spell_rev\spwi1##\spwi126.spl~ 2 1 ~WIZARD_KNOW_ALIGNMENT~  // Detect Alignment (moved from lvl 2)
   SAY NAME1 @453    SAY UNIDENTIFIED_DESC @2000                         //New desc ref because old version still around -- see below.
-// TODO: add scroll
+// TODO: add scroll. Know Alignment was repurposed for Know Opponent as scrl92. Undo repurposing?
 
 
 /*--------------------level 2----------------------*/
@@ -1911,9 +1911,9 @@ COPY ~spell_rev\spwi2##\spwi221.spl~     ~override~  // Ray of Enfeeblement
 COPY ~spell_rev\spwi2##\scrl6f.itm~     ~override~
   SAY NAME2 @487    SAY IDENTIFIED_DESC   @488
 //Fix extra scroll copy.
-COPY_EXISTING "scrlai.itm" "override"
-  SAY NAME2 @487
-  SAY IDENTIFIED_DESC @488
+ACTION_IF FILE_EXISTS_IN_GAME "scrlai.itm" THEN BEGIN
+  COPY_EXISTING "scrl6f.itm" "override/scrlai.itm"
+END
 
 COPY ~spell_rev\spwi2##\spwi222.spl~     ~override~  // Chaos Shield
   SAY NAME1 @489    SAY UNIDENTIFIED_DESC @490
@@ -2218,9 +2218,12 @@ COPY ~spell_rev\spwi4##\scrla8.itm~     ~override~
 
 COPY ~spell_rev\spwi4##\spwi410.spl~     ~override~  // Break Enchantment (replaces Remove Curse)
   SAY NAME1 @579    SAY UNIDENTIFIED_DESC @580
-//TODO: scrlak is also counted as remove curse.
 COPY ~spell_rev\spwi4##\scrl5g.itm~     ~override~
   SAY NAME2 @579    SAY IDENTIFIED_DESC   @580
+//Fix extra scroll copy.
+ACTION_IF FILE_EXISTS_IN_GAME "scrlak.itm" THEN BEGIN
+  COPY_EXISTING "scrl5g.itm" "override/scrlak.itm"
+END
 APPEND ~spell.ids~ ~2410 WIZARD_BREAK_ENCHANTMENT~
 
 COPY ~spell_rev\spwi4##\spwi411.spl~     ~override~  // Emotion: Despair (replaces Emotion: Hopelessness)
@@ -2333,9 +2336,12 @@ APPEND ~spell.ids~ ~2423 WIZARD_MONSTER_SUMMONING_LEVEL_4~
 
 COPY ~spell_rev\spwi4##\spwi424.spl~     ~override~  // Farsight
   SAY NAME1 @605    SAY UNIDENTIFIED_DESC @606
-//TODO: scrlaj.itm is also counted as Farsight.
 COPY ~spell_rev\spwi4##\scrlaq.itm~     ~override~
   SAY NAME2 @605    SAY IDENTIFIED_DESC   @606
+//Fix extra scroll copy.
+ACTION_IF FILE_EXISTS_IN_GAME "scrlaj.itm" THEN BEGIN
+  COPY_EXISTING "scrlaq.itm" "override/scrlaj.itm"
+END
 
 COPY ~spell_rev\spwi4##\spwi425.spl~     ~override~  // Wizard Eye
   SAY NAME1 @607    SAY UNIDENTIFIED_DESC @608
@@ -2567,9 +2573,12 @@ APPEND ~spell.ids~ ~2522 WIZARD_SPELL_DEFLECTION~
 ADD_PROJECTILE ~spell_rev\projectles\dvsunfir.pro~
 COPY ~spell_rev\spwi5##\spwi523.spl~     ~override~  // Fireburst
   SAY NAME1 @655    SAY UNIDENTIFIED_DESC @656
-// TODO: scrlal also counts as sunfire.
 COPY ~spell_rev\spwi5##\scrlar.itm~     ~override~
   SAY NAME2 @655    SAY IDENTIFIED_DESC   @656
+//Fix extra scroll copy.
+ACTION_IF FILE_EXISTS_IN_GAME "scrlal.itm" THEN BEGIN
+  COPY_EXISTING "scrlar.itm" "override/scrlal.itm"
+END
 COPY ~spell_rev\spwi5##\spwi523d.spl~     ~override~
   WRITE_SHORT 0x98 %dvsunfir%
   SET "loop" = 7
@@ -3132,16 +3141,22 @@ COPY_EXISTING ~holdsumm.pro~ ~override~
 
 COPY ~spell_rev\spwi8##\spwi816.spl~     ~override~  // Symbol of Stunning
   SAY NAME1 @793    SAY UNIDENTIFIED_DESC @794
-//TODO: scrlan also counts as symbol stunning.
 COPY ~spell_rev\spwi8##\scrlap.itm~     ~override~
   SAY NAME2 @793    SAY IDENTIFIED_DESC   @794
+//Fix extra scroll copy.
+ACTION_IF FILE_EXISTS_IN_GAME "scrlan.itm" THEN BEGIN
+  COPY_EXISTING "scrlap.itm" "override/scrlan.itm"
+END
 /* COPY ~spell_rev\shared\spwi898.spl~      ~override~ // Innate Symbol of Stunning */
 
 COPY ~spell_rev\spwi8##\spwi817.spl~     ~override~  // Symbol of Death
   SAY NAME1 @795    SAY UNIDENTIFIED_DESC @796
-// TODO: scrlam also counts as symbol death.
 COPY ~spell_rev\spwi8##\scrlao.itm~     ~override~
   SAY NAME2 @795    SAY IDENTIFIED_DESC   @796
+//Fix extra scroll copy.
+ACTION_IF FILE_EXISTS_IN_GAME "scrlam.itm" THEN BEGIN
+  COPY_EXISTING "scrlao.itm" "override/scrlam.itm"
+END
 COPY ~spell_rev\shared\spwi897.spl~      ~override~ // Innate Symbol of Death
 
 COPY ~spell_rev\spwi8##\spwi818.spl~     ~override~  // Bigby's Icy Grasp ("replaces" Clenched Fist)
