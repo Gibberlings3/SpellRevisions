@@ -1910,6 +1910,10 @@ COPY ~spell_rev\spwi2##\spwi221.spl~     ~override~  // Ray of Enfeeblement
   SAY NAME1 @487    SAY UNIDENTIFIED_DESC @488
 COPY ~spell_rev\spwi2##\scrl6f.itm~     ~override~
   SAY NAME2 @487    SAY IDENTIFIED_DESC   @488
+//Fix extra scroll copy.
+COPY_EXISTING "scrlai.itm" "override"
+  SAY NAME2 @487
+  SAY IDENTIFIED_DESC @488
 
 COPY ~spell_rev\spwi2##\spwi222.spl~     ~override~  // Chaos Shield
   SAY NAME1 @489    SAY UNIDENTIFIED_DESC @490
@@ -2214,6 +2218,7 @@ COPY ~spell_rev\spwi4##\scrla8.itm~     ~override~
 
 COPY ~spell_rev\spwi4##\spwi410.spl~     ~override~  // Break Enchantment (replaces Remove Curse)
   SAY NAME1 @579    SAY UNIDENTIFIED_DESC @580
+//TODO: scrlak is also counted as remove curse.
 COPY ~spell_rev\spwi4##\scrl5g.itm~     ~override~
   SAY NAME2 @579    SAY IDENTIFIED_DESC   @580
 APPEND ~spell.ids~ ~2410 WIZARD_BREAK_ENCHANTMENT~
@@ -2328,6 +2333,7 @@ APPEND ~spell.ids~ ~2423 WIZARD_MONSTER_SUMMONING_LEVEL_4~
 
 COPY ~spell_rev\spwi4##\spwi424.spl~     ~override~  // Farsight
   SAY NAME1 @605    SAY UNIDENTIFIED_DESC @606
+//TODO: scrlaj.itm is also counted as Farsight.
 COPY ~spell_rev\spwi4##\scrlaq.itm~     ~override~
   SAY NAME2 @605    SAY IDENTIFIED_DESC   @606
 
@@ -2561,6 +2567,7 @@ APPEND ~spell.ids~ ~2522 WIZARD_SPELL_DEFLECTION~
 ADD_PROJECTILE ~spell_rev\projectles\dvsunfir.pro~
 COPY ~spell_rev\spwi5##\spwi523.spl~     ~override~  // Fireburst
   SAY NAME1 @655    SAY UNIDENTIFIED_DESC @656
+// TODO: scrlal also counts as sunfire.
 COPY ~spell_rev\spwi5##\scrlar.itm~     ~override~
   SAY NAME2 @655    SAY IDENTIFIED_DESC   @656
 COPY ~spell_rev\spwi5##\spwi523d.spl~     ~override~
@@ -3125,12 +3132,14 @@ COPY_EXISTING ~holdsumm.pro~ ~override~
 
 COPY ~spell_rev\spwi8##\spwi816.spl~     ~override~  // Symbol of Stunning
   SAY NAME1 @793    SAY UNIDENTIFIED_DESC @794
+//TODO: scrlan also counts as symbol stunning.
 COPY ~spell_rev\spwi8##\scrlap.itm~     ~override~
   SAY NAME2 @793    SAY IDENTIFIED_DESC   @794
 /* COPY ~spell_rev\shared\spwi898.spl~      ~override~ // Innate Symbol of Stunning */
 
 COPY ~spell_rev\spwi8##\spwi817.spl~     ~override~  // Symbol of Death
   SAY NAME1 @795    SAY UNIDENTIFIED_DESC @796
+// TODO: scrlam also counts as symbol death.
 COPY ~spell_rev\spwi8##\scrlao.itm~     ~override~
   SAY NAME2 @795    SAY IDENTIFIED_DESC   @796
 COPY ~spell_rev\shared\spwi897.spl~      ~override~ // Innate Symbol of Death
