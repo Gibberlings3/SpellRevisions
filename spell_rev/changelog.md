@@ -1,5 +1,11 @@
 # A. Changelog.
 
+## Version: 4.22 -- unreleased.
+
+1. [Fix level scaling of slow effect in Unholy Word](https://github.com/Gibberlings3/SpellRevisions/pull/159): patch by marcbertaux-wq.
+
+2. [Fix bg1 ee string](https://github.com/Gibberlings3/SpellRevisions/pull/162): [issue](https://github.com/Gibberlings3/SpellRevisions/issues/161) by Isewein, patch by lambda-dom.
+
 ## Version: 4.21.
 
 1. [Fix bg1 ee strings](https://github.com/Gibberlings3/SpellRevisions/pull/153): patch by aigleborgne, with help of jmerry over at the G3 forums, to fix wrong strings being displayed in bg1 ee. Thanks to them both.
