@@ -1838,8 +1838,7 @@ COPY ~spell_rev\spwi2##\spwi208.spl~     ~override~  // Know Opponent (replaces 
 // then use this new copy for Know Alignment and place it in a few stores.
 ACTION_IF NOT (FILE_EXISTS_IN_GAME "scrl126.itm") THEN BEGIN
   COPY_EXISTING "scrl92.itm" "override/scrl126.itm"
-    SAY NAME2 @453
-    SAY UNIDENTIFIED_DESC @2000
+    SAY NAME2 @453 SAY IDENTIFIED_DESC @2000
   
   ACTION_IF GAME_IS "bg1ee eet" THEN BEGIN
     //Sorcerous Sundries.
